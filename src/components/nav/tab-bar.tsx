@@ -29,6 +29,7 @@ type TabBarProps = {
   blurTarget?: RefObject<ComponentRef<typeof View> | null>;
   scrollX?: SharedValue<number>;
   pageWidth?: number;
+  bottomOffset?: number;
 };
 
 function TabItem({
@@ -108,6 +109,7 @@ export function TabBar({
   blurTarget,
   scrollX,
   pageWidth = 0,
+  bottomOffset = 0,
 }: TabBarProps) {
   const insets = useSafeAreaInsets();
   const [rowWidth, setRowWidth] = useState(0);
@@ -155,7 +157,7 @@ export function TabBar({
       pointerEvents="box-none"
       style={{
         position: 'absolute',
-        bottom: Math.max(insets.bottom, 10) + 6,
+        bottom: bottomOffset > 0 ? bottomOffset : Math.max(insets.bottom, 10) + 6,
         left: 22,
         right: 22,
         zIndex: 9999,

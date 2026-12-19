@@ -109,13 +109,7 @@ $bg = Fill-Canvas 1024 1024 $bgColor
 Save-Bitmap $bg "$outImages\android-icon-background.png"
 $bg.Dispose()
 
-# ---------- 4. splash icons (512) ----------
-$splash = New-SquareBitmap $src 512 1.0
-Save-Bitmap $splash "$outImages\splash-icon.png"
-Save-Bitmap $splash "$outImages\splash-icon-dark.png"
-$splash.Dispose()
-
-# ---------- 5. favicon (64) ----------
+# ---------- 4. favicon (64) ----------
 $fav = New-SquareBitmap $src 64 1.0
 Save-Bitmap $fav "$outImages\favicon.png"
 $fav.Dispose()
@@ -130,7 +124,7 @@ $densities = @(
 )
 foreach ($d in $densities) {
   $folder = "$mipBase\mipmap-$($d.name)"
-  foreach ($oldWebp in @("ic_launcher.webp", "ic_launcher_round.webp")) {
+  foreach ($oldWebp in @("ic_launcher.webp", "ic_launcher_round.webp", "ic_launcher_foreground.webp", "ic_launcher_background.webp")) {
     $oldPath = Join-Path $folder $oldWebp
     if (Test-Path $oldPath) {
       Remove-Item $oldPath -Force

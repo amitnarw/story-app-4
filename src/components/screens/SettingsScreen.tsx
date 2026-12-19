@@ -61,7 +61,7 @@ export const SettingsScreen = memo(function SettingsScreen() {
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{
         paddingTop: Math.max(insets.top, 16) + 12,
-        paddingBottom: 150,
+        paddingBottom: 210,
         paddingHorizontal: 18,
       }}>
       <AppText

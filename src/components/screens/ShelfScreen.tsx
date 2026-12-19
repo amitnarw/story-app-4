@@ -38,7 +38,7 @@ export const ShelfScreen = memo(function ShelfScreen() {
       style={{ flex: 1 }}
       contentContainerStyle={{
         paddingTop: Math.max(insets.top, 16) + 12,
-        paddingBottom: 140,
+        paddingBottom: 200,
         paddingHorizontal: 18,
       }}
       showsVerticalScrollIndicator={false}>

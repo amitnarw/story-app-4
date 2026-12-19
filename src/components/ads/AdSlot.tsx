@@ -8,9 +8,11 @@ import { useSettings } from '@/store/settings';
 
 type AdSlotProps = {
   variant?: 'dock' | 'inline';
+  onAdLoaded?: () => void;
+  onAdFailedToLoad?: () => void;
 };
 
-export function AdSlot({ variant = 'inline' }: AdSlotProps) {
+export function AdSlot({ variant = 'inline', onAdLoaded, onAdFailedToLoad }: AdSlotProps) {
   const adsConsented = useSettings((state) => state.adsConsented);
   const [failed, setFailed] = useState(false);
   const isDock = variant === 'dock';
@@ -36,9 +38,13 @@ export function AdSlot({ variant = 'inline' }: AdSlotProps) {
         requestOptions={{
           requestNonPersonalizedAdsOnly: false,
         }}
+        onAdLoaded={() => {
+          onAdLoaded?.();
+        }}
         onAdFailedToLoad={(error) => {
           console.warn('[ads] banner failed to load', error);
           setFailed(true);
+          onAdFailedToLoad?.();
         }}
       />
     </View>

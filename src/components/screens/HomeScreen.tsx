@@ -45,8 +45,10 @@ function shuffleSlugs(slugs: string[], avoidFirst?: string): string[] {
 
 export const HomeScreen = memo(function HomeScreen({
   onActiveStoryChange,
+  extraBottomSpace = 0,
 }: {
   onActiveStoryChange?: (story: Story) => void;
+  extraBottomSpace?: number;
 }) {
   const { colors } = useTheme();
   const { t } = useI18n();
@@ -240,7 +242,7 @@ export const HomeScreen = memo(function HomeScreen({
       contentContainerStyle={{
         paddingHorizontal: 18,
         paddingTop: topPadding,
-        paddingBottom: layout.tabBarSpace + 30,
+        paddingBottom: layout.tabBarSpace + 30 + extraBottomSpace,
       }}
       showsVerticalScrollIndicator={false}
       removeClippedSubviews={Platform.OS === 'android'}

@@ -4,6 +4,7 @@ import { BlurTargetView } from 'expo-blur';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useIsFocused } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, {
   useAnimatedRef,
   useAnimatedScrollHandler,
@@ -12,6 +13,7 @@ import Animated, {
 
 import { hasInterstitialTrigger, useInterstitial } from '@/ads/adManager';
 import { adConfig } from '@/ads/config';
+import { AdSlot } from '@/components/ads/AdSlot';
 import { TabBar } from '@/components/nav/tab-bar';
 import { HomeScreen } from '@/components/screens/HomeScreen';
 import { SettingsScreen } from '@/components/screens/SettingsScreen';
@@ -19,10 +21,13 @@ import { ShelfScreen } from '@/components/screens/ShelfScreen';
 import { AmbientBackdrop } from '@/components/ui/ambient-backdrop';
 import { useRootBlurTarget } from '@/components/ui/blur-target-context';
 import { useStories, type Story } from '@/content';
+import { useSettings } from '@/store/settings';
 import { useUIStore, type TabIndex } from '@/store/ui';
 
 export default function TabsPagerScreen() {
   const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const adsConsented = useSettings((state) => state.adsConsented);
   const pagerRef = useAnimatedRef<Animated.ScrollView>();
   const activeIndex = useUIStore((state) => state.activeTab);
   const setActiveTab = useUIStore((state) => state.setActiveTab);
@@ -37,6 +42,13 @@ export default function TabsPagerScreen() {
 
   const stories = useStories();
   const [activeBackdropSlug, setActiveBackdropSlug] = useState<string | null>(null);
+  const [bannerHeight, setBannerHeight] = useState(0);
+  const [bannerLoaded, setBannerLoaded] = useState(false);
+
+  const safeBottom = Math.max(insets.bottom, 6);
+  const showBannerDock = adsConsented && bannerLoaded && bannerHeight > 0;
+  const tabBarBottomOffset = showBannerDock ? safeBottom + bannerHeight + 10 : 0;
+  const extraBottomSpace = showBannerDock ? bannerHeight + 10 : 0;
 
   const backdropStory =
     (activeBackdropSlug ? stories.find((s) => s.slug === activeBackdropSlug) : undefined) ??
@@ -153,7 +165,7 @@ export default function TabsPagerScreen() {
         onMomentumScrollEnd={onMomentumScrollEnd as never}
         style={{ flex: 1 }}>
         <View style={{ width }}>
-          <HomeScreen onActiveStoryChange={handleActiveStoryChange} />
+          <HomeScreen onActiveStoryChange={handleActiveStoryChange} extraBottomSpace={extraBottomSpace} />
         </View>
         <View style={{ width }}>
           <ShelfScreen />
@@ -181,7 +193,35 @@ export default function TabsPagerScreen() {
         blurTarget={stageRef}
         scrollX={scrollX}
         pageWidth={width}
+        bottomOffset={tabBarBottomOffset}
       />
+
+      {adsConsented ? (
+        <View
+          pointerEvents={bannerLoaded ? 'box-none' : 'none'}
+          onLayout={(e) => {
+            const h = Math.round(e.nativeEvent.layout.height);
+            setBannerHeight((prev) => (prev === h ? prev : h));
+          }}
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: safeBottom,
+            alignItems: 'center',
+            opacity: bannerLoaded ? 1 : 0,
+            zIndex: 10000,
+          }}>
+          <AdSlot
+            variant="dock"
+            onAdLoaded={() => setBannerLoaded(true)}
+            onAdFailedToLoad={() => {
+              setBannerLoaded(false);
+              setBannerHeight(0);
+            }}
+          />
+        </View>
+      ) : null}
     </View>
   );
 }
