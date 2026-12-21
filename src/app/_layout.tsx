@@ -20,7 +20,6 @@ import { RewardedHost } from '@/components/ads/RewardedHost';
 import { BrandSplash } from '@/components/ui/brand-splash';
 import { RootBlurProvider } from '@/components/ui/blur-target-context';
 import { ConfirmSheet } from '@/components/ui/confirm-sheet';
-import { NoInternetScreen } from '@/components/ui/no-internet-screen';
 import { APP_NAME } from '@/config/branding';
 import { useI18n } from '@/i18n';
 import { useIsOnline } from '@/lib/use-online';
@@ -251,7 +250,7 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <ThemeProvider>
           <RootBlurProvider>
-            {isOnline ? <RootNavigator /> : <NoInternetScreen />}
+            <RootNavigator />
             {isOnline ? <RewardedHost /> : null}
             {!brandSplashDone && <BrandSplash onFinish={finishBrandSplash} />}
             {(exitConfirm || isExiting) && (
