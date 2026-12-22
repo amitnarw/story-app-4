@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { TestIds, useAppOpenAdManager, useInterstitialAd } from 'react-native-google-mobile-ads';
+import { TestIds, useInterstitialAd } from 'react-native-google-mobile-ads';
 
 import { registerInterstitialTrigger } from '@/ads/adManager';
 import { adConfig } from '@/ads/config';
@@ -121,14 +121,6 @@ function InterstitialBridge() {
 }
 
 export function InterstitialHost({ children }: { children: React.ReactNode }) {
-  const adsConsented = useSettings((state) => state.adsConsented);
-  const appOpenUnitId =
-    adConfig.testMode ? TestIds.APP_OPEN : adConfig.zones.appOpen || null;
-
-  useAppOpenAdManager({
-    adUnitId: adsConsented ? appOpenUnitId : null,
-  });
-
   return (
     <>
       <InterstitialBridge />
