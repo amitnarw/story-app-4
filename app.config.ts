@@ -3,7 +3,7 @@ import type { ExpoConfig } from 'expo/config';
 const config: ExpoConfig = {
   name: 'Romance Story: Hindi Kahaniya',
   slug: 'romance-story-hindi-kahaniya',
-  version: '9.0',
+  version: '10.0',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   scheme: 'lovestory4',
@@ -15,7 +15,7 @@ const config: ExpoConfig = {
     supportsTablet: true,
   },
   android: {
-    versionCode: 9,
+    versionCode: 10,
     adaptiveIcon: {
       backgroundColor: '#86766B',
       foregroundImage: './assets/images/android-icon-foreground.png',
